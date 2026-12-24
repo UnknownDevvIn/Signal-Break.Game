@@ -143,7 +143,7 @@ while True:
             print(cmdlist["scan"]["usage"])
         elif help == "ls":
             print(cmdlist["ls"]["usage"])
-        elif help == "cat":0
+        elif help == "cat":
             print(cmdlist["cat"]["usage"])
             print(cmdlist["cat"]["use"])
         elif help == "unlock":
