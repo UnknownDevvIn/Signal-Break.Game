@@ -15,146 +15,145 @@ rooms = {
         "files": {
             "clue.txt": "Vault PIN = the year the first computer bug (a real moth) was logged."
         },
-        "locked": False
+        "locked": False,
     },
     "vault": {
         "description": "The core vault. The escape terminal glows ahead",
         "exits": ["lobby"],
         "files": {},
         "locked": True,
-        "pin": "1947"
+        "pin": "1947",
     },
 }
 
 cmdlist = {
-     "scan":{
-        "usage": "\n Usage: Scan the nodes available"
-        },
-     "ls":{
-            "usage": "\n Usage: List the available files in the node"
-        },
-     "cat":{
-            "usage": "\n Usage: Read a file",
-            "use": "How To Use: cat <file>"
-        },
-     "unlock":{
-            "usage": "\n Usage: Unlock the node",
-            "use": "How To Use: unlock <room> <pin>"
-        },
-     "cd":{
-            "usage": "\n Usage: Navigate through nodes",
-            "use": "How to Use: cd <room> "
-        },
-     "quit":{
-            "usage": "\n Usage: Quit the game",
-        }
+    "scan": {"usage": "Usage: Scan the nodes available"},
+    "ls": {"usage": "Usage: List the available files in the node"},
+    "cat": {"usage": "Usage: Read a file", "use": "How To Use: cat <file>"},
+    "unlock": {"usage": "Usage: Unlock the node", "use": "How To Use: unlock <room> <pin>"},
+    "cd": {"usage": "Usage: Navigate through nodes", "use": "How to Use: cd <room>"},
+    "clear": {"usage": "Usage: Clear the terminal screen"},
+    "quit": {"usage": "Usage: Quit the game"},
+}
+
+def new_state():
+    return {
+        "room": "lobby",
+        "trace": 0,
+        "unlocked": [],
+        "done": False,
     }
 
-room = "lobby"
-trace = 0
-
-print("\n" + "=" * 40)
-print(" SIGNAL BREAK // NODE: LOBBY")
-print("=" * 40)
-print("You Are in a Dark lobby")
-print("Cmd list: scan, ls, cat <file>, unlock <room> <pin>, cd <room>, quit, help")
-
-while True:
-    raw = input(f"\n[{room} | TRACE {min(trace, 100)}%] > ").lower().strip()
-    words = raw.split()
+def run_command(raw, state):
+    words = raw.strip().lower().split()
     if len(words) == 0:
-        continue
+        return "", state
 
     cmd = words[0]
-    if cmd == "quit":
-        print("\n [!] connection interrupted by user")
-        break
+    room = state["room"]
+
+    if cmd == "quit" or cmd == "reset":
+        state["done"] = True
+        return "[!] connection interrupted by user", state
+
+    elif cmd == "clear":
+        return "__CLEAR__", state
 
     elif cmd == "scan":
-        print("\n connected nodes:")
+        reply = "connected nodes:"
         for ex in rooms[room]["exits"]:
-            state = "LOCKED" if rooms[ex]["locked"] else "OPEN"
-            print(f"   -> {ex:<12} [{state}]")
+            if rooms[ex]["locked"] and ex not in state["unlocked"]:
+                label = "LOCKED"
+            else:
+                label = "OPEN"
+            reply = reply + f"\n  -> {ex:<12} [{label}]"
+        return reply, state
 
     elif cmd == "ls":
         files = rooms[room]["files"]
         if len(files) == 0:
-            print(" [i] no files in this node")
-        else:
-            print("\n files found:")
-            for name in files:
-                print(f"   - {name}")
+            return "[i] no files in this node", state
+        reply = "files found:"
+        for name in files:
+            reply = reply + f"\n  - {name}"
+        return reply, state
 
     elif cmd == "cat":
         if len(words) < 2:
-            print(" [?] cat which file?")
-            continue
+            return "[?] cat which file?", state
         filename = words[1]
         if filename in rooms[room]["files"]:
-            print(f"\n --- {filename} ---")
-            print(" ", rooms[room]["files"][filename])
-            print(" " + "-" * (len(filename) + 8))
-        else:
-            print(f" [x] file '{filename}' not found here")
+            content = rooms[room]["files"][filename]
+            return f"--- {filename} ---\n{content}", state
+        return f"[x] file '{filename}' not found here", state
 
     elif cmd == "unlock":
         if len(words) < 3:
-            print("usage: unlock <room> <pin>")
-            continue
+            return "usage: unlock <room> <pin>", state
         target = words[1]
         code = words[2]
+
         if target not in rooms[room]["exits"]:
-            print(" [!] can't reach that node from here")
-        elif not rooms[target]["locked"]:
-            print(f" [x] access not needed: {target} is already unlocked")
-        elif code == rooms[target]["pin"]:
-            rooms[target]["locked"] = False
-            print(f" [+] access granted: {target} unlocked")
+            return "[!] can't reach that node from here", state
+
+        already_open = not rooms[target]["locked"] or target in state["unlocked"]
+        if already_open:
+            return f"[x] access not needed: {target} is already unlocked", state
+
+        if code == rooms[target].get("pin"):
+            state["unlocked"].append(target)
+            return f"[+] access granted: {target} unlocked", state
         else:
             bump = random.randint(20, 30)
-            trace += bump
-            print(f" [x] wrong pin. trace +{bump}% ({min(trace, 100)}%)")
-            if trace >= 100:
-                print("\n [!] TRACE COMPLETED. CONNECTION TERMINATED WITH EXIT CODE 0")
-                break
+            state["trace"] += bump
+            if state["trace"] >= 100:
+                state["done"] = True
+                return f"[x] wrong pin. trace +{bump}% (100%)\n[!] TRACE COMPLETED.", state
+            return f"[x] wrong pin. trace +{bump}% ({state['trace']}%)", state
 
     elif cmd == "cd":
         if len(words) < 2:
-            print(" [?] cd to where?")
-            continue
+            return "[?] cd to where?", state
         dest = words[1]
+
         if dest not in rooms[room]["exits"]:
-            print(" [!] Invalid destination")
-        elif rooms[dest]["locked"]:
-            print(f" [x] access denied: {dest} is locked")
-        else:
-            room = dest
-            print(f"\n [{room.upper()}]")
-            print(" ", rooms[room]["description"])
-            if room == "vault":
-                print("\n [+] SIGNAL BREACHED. YOU WIN.")
-                break
+            return "[!] invalid destination", state
+
+        is_locked = rooms[dest]["locked"] and dest not in state["unlocked"]
+        if is_locked:
+            return f"[x] access denied: {dest} is locked", state
+
+        state["room"] = dest
+        reply = f"[{dest.upper()}]\n{rooms[dest]['description']}"
+        if dest == "vault":
+            state["done"] = True
+            reply = reply + "\n[+] SIGNAL BREACHED. YOU WIN."
+        return reply, state
+
     elif cmd == "help":
         if len(words) < 2:
-            print(" [?] help for what?")
-            continue
-        help = words[1]
-        if help == "scan":
-            print(cmdlist["scan"]["usage"])
-        elif help == "ls":
-            print(cmdlist["ls"]["usage"])
-        elif help == "cat":
-            print(cmdlist["cat"]["usage"])
-            print(cmdlist["cat"]["use"])
-        elif help == "unlock":
-            print(cmdlist["unlock"]["usage"])
-            print(cmdlist["unlock"]["use"])
-        elif help == "cd":
-            print(cmdlist["cd"]["usage"])
-            print(cmdlist["cd"]["use"])
-        elif help == "quit":
-            print(cmdlist["quit"]["usage"])
-        else:
-            print("\n [!] unknown command")
-    else:
-        print(" [?] unknown command. try: scan, ls, cat <file>, unlock <room> <pin>, cd <room>, quit, help")
+            reply = "commands: "
+            for name in cmdlist:
+                reply = reply + name + ", "
+            return reply + "(try: help <cmd>)", state
+        topic = words[1]
+        if topic in cmdlist:
+            reply = cmdlist[topic]["usage"]
+            if "use" in cmdlist[topic]:
+                reply = reply + "\n" + cmdlist[topic]["use"]
+            return reply, state
+        return f"[!] unknown command: {topic}", state
+
+    return "[?] unknown command. try: help", state
+
+if __name__ == "__main__":
+    state = new_state()
+    print("SIGNAL BREAK // NODE: LOBBY")
+    print("Cmd list: scan, ls, cat <file>, unlock <room> <pin>, cd <room>, clear, quit, help")
+    while not state["done"]:
+        raw = input(f"\n[{state['room']} | TRACE {min(state['trace'], 100)}%] > ")
+        reply, state = run_command(raw, state)
+        if reply == "__CLEAR__":
+            print("\n" * 50)
+        elif reply:
+            print(reply)
