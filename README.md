@@ -44,4 +44,4 @@ https://github.com/user-attachments/assets/d3337a0c-ed79-4b4d-8947-a8bae7186a54
 
 ## // AI Usage
 
-used to write me the flask to connect js and python. and thats it cuz the game is python heavy.
+used to write me the flask to connect js and python. and thats it cuz the game is python heavy. (app.py)
