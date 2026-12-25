@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIGNAL BREAK</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="monitor">
+        <div class="screen">
+            <div class="bar bar-1"></div>
+            <div class="bar bar-2"></div>
+
+            <div class="terminal">
+                <div id="output">
+                    <p class="white">WELCOME</p>
+                    <p class="cyan">YOU ARE AT YOUR OWN 'HELP'</p>
+                </div>
+
+                <div class="input-row">
+                    <span class="prompt">~&gt;</span>
+                    <input id="cmd-input" type="text" autocomplete="off" autofocus spellcheck="false" />
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <span class="led"></span>
+            <div class="power-wrap">
+                <button class="power-btn" aria-label="Power"></button>
+                <span class="power-label">Power</span>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
