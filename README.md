@@ -37,6 +37,10 @@ STARTER GUIDE:
 STILL A PROTOTYPE WORKING ON THE MAIN GAME RN.
 DOESNT WORK ON MOBILE(works but ui sucks)
 
+## // NOTE
+
+ I Didn't commit much only 2 times till now i had did 1 devlog every 2 hours. but I will try to do commit every hour and devlog every 2 hours (this was for hour 5.5 ship.)
+
 ## // DEMO
 
 
