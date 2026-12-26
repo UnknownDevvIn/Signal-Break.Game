@@ -1,0 +1,80 @@
+levels = {
+    "l1":{
+        "lobby":{
+            "des": "Abandoned relay hub bathed in dead green monitor light. Dust hangs in the air, three corridors branch off into the dark, and a sealed steel vault sits at the back.",
+            "unl": True,
+            "exits": ["reception"],
+            "file":{
+                "record2002.txt": """LOG 01 // NOV 15 2002 - 3:42 AM // K
+                been two years since AEGIS killed the open web. used y2k as an excuse to push directive 7 and lock everyone inside the grid. now they own every cable and charge for every byte.
+                
+                this relay was suppposed to be wiped in 2000 but whoever did the job rushed it. the vault is still alive. pretty sure its one of the last unlogged backdoor left in sector 1.
+                 
+                 gonna leave notes like this at every node i enter just in case something goes sideways. check reception first, the old badge terminal there should help with the power_grid door."""
+            }
+        },
+        "reception":{
+            "des": "Cracked front desk under a buzzing bulb. Old sign-in sheets cover the floor, and a badge terminal is still blinking in the corner like it's waiting for someone.",
+            "unl": True,
+            "exits": ["lobby", "logs_room", "power_grid", "vault"],
+            "file":{
+                "badge_notes": """INTERNAL STICKY // FRONT DESK
+                
+                guys stop writing the power_grid code on the desk!!
+                
+                after a power reset it defaults back to the year unix time started. if you forgot when Epoch Time started look it up,
+                seriously stop leaving it on post-its.""",
+                "visitor.log": """VISITOR LOG // NOV 12 2000 - 21:14
+                
+                AEGIS sweep team signed out 9:14PM
+                note: split vault lock across 2 terminals before lockdown. full wipe still pending (didnt have time tonight, come back monday)"""
+            }
+        },
+        "logs_room":{
+            "dis": "Tall tape reels clicking away in the dark. A burnt-in CRT in the corner keeps looping half-corrupted relay logs from decades ago.",
+            "unl": True,
+            "exits": ["reception"],
+            "file":{
+                "Relay4.txt": """aes-00 header corrupted, spitting out raw 8-bit ascii instead.
+                first half of the vault pin is right here:
+                
+                00111000  00110111"""
+            }
+        },
+        "power_grid":{
+            "dis": "Bare copper cables and humming breaker boxes line the walls. The whole place feels like it's one bad surge away from going dark.",
+            "unl": False,
+            "pass": 1970,
+            "exits": ["reception", "maintenance"],
+            "file":{
+                "breaker.txt": """BREAKER STATUS // NODE 01
+                
+                main grid powered back up. reserve batteries kicked over to the maintenanve terminal in the back, sitting at 18%.
+                
+                check the service terminal in maintenance before the battery dies."""
+            }
+        },
+        "maintenance":{
+            "dis": "Tight back room packed with coiled cables and dead hardware. A dusty service terminal sits wedged behind a cooling rack, screen still faintly glowing.",
+            "unl": True,
+            "exits": ["power_grid"],
+            "file":{
+                "backuprecord.txt": """SERVICE TERMINAL // BACKUP RECORD
+                
+                last 2 digits of the vault pin are in hex (base - 16):
+                
+                0x2F
+                
+                sanity check: same year grace hopper's team pulled that actual moth out of a relay and logged the first computer "bug"."""
+            }
+        }
+        "vault":{
+            "dis": """[LEVEL 1 CLEARED // +100 COINS]
+            
+            you're in routing through node 01....
+            
+            wait there's another uplogged router still pinging in sector 1 heading there now. -K"""
+        }
+    }
+}
+
