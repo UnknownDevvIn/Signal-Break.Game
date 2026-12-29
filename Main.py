@@ -73,7 +73,44 @@ levels = {
             
             you're in routing through node 01....
             
-            wait there's another uplogged router still pinging in sector 1 heading there now. -K"""
+            wait there's another uplogged router still pinging in sector 1 heading there now. -K""",
+            "unl": False,
+            "exits": ["reception"],
+            "pass": 8747
+        }
+    },
+    "l2":{
+        "node_entry":{
+            "dis": "A cramped wiring closet humming with warm air. Dozens of braided patch cables snake out of a blinking router box toward three steel hatches: one labeled proxy, one labeled cache, and a free heavier firewall door bolted shut.",
+            "unl": True,
+            "exits" ["proxy_room", "cache_bay", "firewall", "core_roter"]
+        }
+        "proxy_room":{
+            "dis": "Low ceiling packed with silent rack units. A single amber diagnostic LED pulses steady against the wall, next to a clipboard covered in frantic coffe rings.",
+            "unl": True,
+            "exits": ["node_entry"]
+        }
+        "cache_bay":{
+            "dis": "Cold, narrow aisle lined with spinning backup drives. A half-open service panel hangs off the wall, spitting faint static onto a tiny LCD Screen",
+            "unl": True,
+            "exits": ["node_entry"]
+        }
+        "firewall":{
+            "dis": "A dead-quiet airlock bathed in red strip lighting. One heavy keypad controls the bulkhead leading deeper into the routing rack.",
+            "unl": False,
+            "pass": 0403,
+            "exits": ["node_entry", "server_rack"]
+        }
+        "server_rack":{
+            "dis": "Towering black cages packed wall to wall with blades. The fans roar loud enough to drown out your footsteps, and one console screen sits unlocked with a blinking cursor. ",
+            "unl": True,
+            "exits": ["firewall"]
+        }
+        "core_router":{
+            "dis": "The heart of the sector 1 router. Thick fiber trunks drop straight from the ceiling into a glowing junction terminal- wide open, completely unmonitored.",
+            "unl": False,
+            "pass": 6420,
+            "exits": ["node_entry"]
         }
     }
 }
