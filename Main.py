@@ -67,9 +67,9 @@ levels = {
                 
                 sanity check: same year grace hopper's team pulled that actual moth out of a relay and logged the first computer "bug"."""
             }
-        }
+        },
         "vault":{
-            "dis": """[LEVEL 1 CLEARED // +100 COINS]
+            "dis": """[LEVEL 1 CLEARED // xxx COINS]
             
             you're in routing through node 01....
             
@@ -83,31 +83,69 @@ levels = {
         "node_entry":{
             "dis": "A cramped wiring closet humming with warm air. Dozens of braided patch cables snake out of a blinking router box toward three steel hatches: one labeled proxy, one labeled cache, and a free heavier firewall door bolted shut.",
             "unl": True,
-            "exits" ["proxy_room", "cache_bay", "firewall", "core_roter"]
-        }
+            "exits": ["proxy_room", "cache_bay", "firewall", "core_roter"],
+            "file": {
+                "node_entry.txt": """LOG 02 // NOV 16, 2002 - 1:17 AM // K
+                
+                made it out of the relay station without tripping a sweep. this unlogged router is way older than the maps say - its still pushing ghost traffic around sector 1."""
+            }
+        },
         "proxy_room":{
             "dis": "Low ceiling packed with silent rack units. A single amber diagnostic LED pulses steady against the wall, next to a clipboard covered in frantic coffe rings.",
             "unl": True,
-            "exits": ["node_entry"]
-        }
+            "exits": ["node_entry"],
+            "file": {
+                "http_notes.txt": """OPS MEMO // PROXY GATE
+                
+                stop resetting the firewall hatch pin! firewall hatch pin matches the default alt-HTTP proxy port (4 digits). stop writing it on the rack door."""
+            }
+        },
         "cache_bay":{
             "dis": "Cold, narrow aisle lined with spinning backup drives. A half-open service panel hangs off the wall, spitting faint static onto a tiny LCD Screen",
             "unl": True,
-            "exits": ["node_entry"]
-        }
+            "exits": ["node_entry"],
+            "file": {
+                "cache_dump.txt": """CACHE DUMP // SEGMENT A
+                
+                first 2 digits of the core router pin were encoded in Base 64:
+                
+                NjQ=
+                
+                (standard base 64 -> text. two digits only.)"""
+            }
+        },
         "firewall":{
             "dis": "A dead-quiet airlock bathed in red strip lighting. One heavy keypad controls the bulkhead leading deeper into the routing rack.",
             "unl": False,
-            "pass": 0403,
-            "exits": ["node_entry", "server_rack"]
-        }
+            "pass": 8080,
+            "exits": ["node_entry", "server_rack"],
+            "file":{
+                "gate_log.txt": """FIREWALL AUDIT // SECTOR 1
+                
+                outbound rules byppassed. inner bulkhead unlatched.
+                traffic flowing cleanly to server_rack -head in there and grab the second half of the core key before the automated sweep wakes up."""
+            }
+        },
         "server_rack":{
             "dis": "Towering black cages packed wall to wall with blades. The fans roar loud enough to drown out your footsteps, and one console screen sits unlocked with a blinking cursor. ",
             "unl": True,
-            "exits": ["firewall"]
-        }
+            "exits": ["firewall"],
+            "file": {
+                "console.txt": """ CONSOLE NOTE // RACK 04
+                
+                last 2 digits of the core_router pin are written in normal english, just shifted 13 letters:
+                
+                gjragl
+                
+                (shift each letter 13 places in the english alphabet.)"""
+            }
+        },
         "core_router":{
-            "dis": "The heart of the sector 1 router. Thick fiber trunks drop straight from the ceiling into a glowing junction terminal- wide open, completely unmonitored.",
+            "dis": """[LEVEL 2 CLEARED // xxx COINS]
+            
+            backbone access granted. routing through sector 1 core...
+            
+            wait. the routing table isnt empty. there's a live heartbeat coming from an old broadcast tower on the edge of the grid. Someone else is still online. -K""",
             "unl": False,
             "pass": 6420,
             "exits": ["node_entry"]
