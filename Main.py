@@ -35,7 +35,9 @@ levels = {
             "unl": True,
             "exits": ["reception"],
             "file": {
-                "Relay4.txt": """aes-00 header corrupted, spitting out raw 8-bit ascii instead.
+                "relay4.txt": """RELAY DUMP // LOG 04
+
+                aes-00 header corrupted, spitting out raw 8-bit ascii instead.
                 first half of the vault pin is right here:
 
                 00111000  00110111"""
@@ -85,7 +87,7 @@ levels = {
             "unl": True,
             "exits": ["proxy_room", "cache_bay", "firewall", "core_router"],
             "file": {
-                "node_entry.txt": """LOG 02 // NOV 16, 2002 - 1:17 AM // K
+                "log02.txt": """LOG 02 // NOV 16, 2002 - 1:17 AM // K
 
                 made it out of the relay station without tripping a sweep. this unlogged router is way older than the maps say - its still pushing ghost traffic around sector 1."""
             }
@@ -131,7 +133,7 @@ levels = {
             "unl": True,
             "exits": ["firewall"],
             "file": {
-                "console.txt": """ CONSOLE NOTE // RACK 04
+                "console.txt": """CONSOLE NOTE // RACK 04
 
                 last 2 digits of the core_router pin are written in normal english, just shifted 13 letters:
 
@@ -298,6 +300,99 @@ levels = {
             "unl": False,
             "pass": "5814",
             "exits": ["platform_b"]
+        }
+    },
+    "l5": {
+        "drain_entry": {
+            "dis": "Drainage tunnel under the main server vault. Wet floor, two side doors open, heavy airlock at the end.",
+            "unl": True,
+            "exits": ["intake_pipe", "pump_room", "airlock", "vault_core"],
+            "file": {
+                "log05.txt": """LOG 05 // NOV 18, 2002 - 2:15 AM // K
+
+                made it under the vault. M wasn't kidding about bringing a flashlight, half the strip lights down here are blown out.
+
+                looks like M started hiding the real notes as dotfiles so automated sweeps dont wipe them. if a room looks empty or useless at first, run ls -a to see what's actually sitting in there. check intake_pipe first for the airlock code."""
+            }
+        },
+        "intake_pipe": {
+            "dis": "Narrow concrete alcove with thick steel pipes overhead. One old panel screwed shut on the wall.",
+            "unl": True,
+            "exits": ["drain_entry"],
+            "file": {
+                "readme.txt": """INTAKE SCHEDULE // 1999
+
+                routine flush cycles: tuesday / friday at 3:00.
+                pressure valve 4 replaced oct 99.
+                nothing else logged on this terminal."""
+            },
+            "hfile": {
+                ".env": """AIRLOCK NOTE // INTAKE
+
+                had to drop the real code in here since sweeps keep checking readme.txt.
+
+                the airlock keypad matches the default DNS port. shouldnt need to write this down twice."""
+            }
+        },
+        "pump_room": {
+            "dis": "Loud room with two water pumps, only one still running. Rusty toolbox left open on a crate.",
+            "unl": True,
+            "exits": ["drain_entry"],
+            "file": {
+                "status.log": """PUMP STATUS // DRAINAGE
+
+                pump 1: online (running at 60%)
+                pump 2: dead since feb 2000 (burnt motor)
+                no further notes."""
+            },
+            "hfile": {
+                ".pin_a.bak": """BACKUP NOTE // VAULT CORE A
+
+                first 2 digits of the vault_core pin are stored in binary:
+
+                101010
+
+                (convert base-2 to decimal. 2 digits.)"""
+            }
+        },
+        "airlock": {
+            "dis": "Heavy steel airlock with a rusted keypad on the frame. Leads straight into coolant_bay.",
+            "unl": False,
+            "pass": "53",
+            "exits": ["drain_entry", "coolant_bay"],
+            "file": {
+                "override.txt": """AIRLOCK OVERRIDE // LOWER LEVEL
+
+                airlock unlatched. coolant_bay is open right behind this door.
+
+                M moved the second half of the vault_core pin in there before heading deeper. grab it before the pressure alarm resets."""
+            }
+        },
+        "coolant_bay": {
+            "dis": "Cold room lined with blue insulated pipes and chiller units. Old laptop sitting on the floor.",
+            "unl": True,
+            "exits": ["airlock"],
+            "file": {
+                "from_m2.txt": """NOTE // -M
+
+                still ahead of you, K. sweep team almost caught me checking the upper shaft so i couldnt wait around.
+
+                last 2 digits of the vault_core pin are written as ASCII decimal codes:
+
+                55 49
+
+                (look up each number on an ascii table to get the 2 digits.)"""
+            }
+        },
+        "vault_core": {
+            "dis": """[LEVEL 5 CLEARED // xxx COINS]
+
+            cold storage server racks running completely offline. one terminal lit up near the front:
+
+            "good, you figured out ls -a. the ledger backup is right behind this wall, but we still have to get past the inner ring. keep moving. - M" """,
+            "unl": False,
+            "pass": "4271",
+            "exits": ["drain_entry"]
         }
     }
 }
